@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>カスタム戦績</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p id="loading" class="loading" role="status">読み込み中…</p>
+  <div id="load-error" class="load-error" role="alert" hidden>
+    <p>読み込めませんでした</p>
+    <button id="reload" type="button" onclick="location.reload()">再読み込み</button>
+  </div>
+  <div id="gate" class="gate" hidden>
+    <h1>カスタム戦績</h1>
+    <form id="gate-form">
+      <input id="password" type="password" placeholder="パスワード" autocomplete="current-password" required>
+      <label class="remember"><input id="remember" type="checkbox"> このブラウザに記憶する</label>
+      <button id="unlock" type="submit">ひらく</button>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+  </div>
+  <div id="app" hidden>
+    <div class="nav-wrap"><nav>
+      <a class="brand" href="#/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20v-7"/><path d="M12 20V5"/><path d="M18 20v-10"/></svg>戦績</a>
+      <a href="#/players" data-tab="players"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.6 4-5.2 7-5.2s5.6 1.6 7 5.2"/></svg>プレイヤー</a>
+      <a href="#/matches" data-tab="matches"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5 4.5 14H11l-1 7.5L18.5 10H12z"/></svg>試合</a>
+      <a href="#/champions" data-tab="champions"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5 8 12l4-6.5L16 12l4.5-3.5L19 18H5z"/><path d="M5 21h14"/></svg>チャンピオン</a>
+      <a href="#/tier" data-tab="tier"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13.5 9 5 9-5"/></svg>tier</a>
+      <a href="#/records" data-tab="records"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 6H4.8a2.8 2.8 0 0 0 2.9 3.4M16.5 6h2.7a2.8 2.8 0 0 1-2.9 3.4"/><path d="M12 13.5V17"/><path d="M8.8 20.5h6.4"/><path d="M9.8 17h4.4l.8 3.5H9z"/></svg>記録</a>
+      <a href="#/months" data-tab="months"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M3.5 10.2h17"/><path d="M8 3v4M16 3v4"/></svg>月別</a>
+    </nav></div>
+    <main id="view"></main>
+    <footer id="footer"></footer>
+  </div>
+  <script src="cover.js"></script>
+  <script src="teams.js"></script>
+  <script src="months.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
